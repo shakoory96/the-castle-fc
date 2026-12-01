@@ -91,12 +91,14 @@ function home(){
 function fixture(m){let completed=m.status==='completed',score=completed?`${fmt(m.our_score)} - ${fmt(m.opponent_score)}`:m.status==='cancelled'?'ملغاة':'VS';let cls=completed?(m.our_score>m.opponent_score?'win':m.our_score<m.opponent_score?'loss':''):' ';return `<button class="fixture" data-match="${esc(m.id)}" style="width:100%;text-align:right;color:inherit;cursor:pointer"><div><div class="comp">${esc(m.competition||'مباراة')} · ${dateFmt(m.match_date)}</div><div class="op">القلعة</div></div><div class="mid ${cls}">${score}</div><div><div class="comp">${m.venue?esc(m.venue):'منافسة رياضية'}</div><div class="op">${esc(m.opponent_name)}</div></div></button>`}
 function castleHomeResult(m){
   const completed=m.status==='completed';
-  const score=completed?`${fmt(m.our_score)} - ${fmt(m.opponent_score)}`:m.status==='cancelled'?'ملغاة':'VS';
+  // The Castle is visually on the RIGHT (RTL), so its score must be on the RIGHT too.
+  // This changes presentation only; our_score/opponent_score remain unchanged in Supabase.
+  const score=completed?`${fmt(m.opponent_score)} - ${fmt(m.our_score)}`:m.status==='cancelled'?'ملغاة':'VS';
   const competition=esc(m.competition||'مباراة');
   const opponent=esc(m.opponent_name||'الفريق المنافس');
   const date=m.match_date?esc(dateFmt(m.match_date)):'التاريخ غير محدد';
   const venue=esc(m.venue||'الملعب غير محدد');
-  return `<button type="button" class="fixture castle-home-result" data-match="${esc(m.id)}" aria-label="القلعة ضد ${opponent}، ${score}، ${competition}">
+  return `<button type="button" class="fixture castle-home-result" data-match="${esc(m.id)}" aria-label="${competition}، القلعة ${fmt(m.our_score)}، ${opponent} ${fmt(m.opponent_score)}">
     <span class="castle-result-competition">${competition}</span>
     <span class="castle-result-match">
       <strong class="castle-result-team">القلعة</strong>
