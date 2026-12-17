@@ -98,3 +98,49 @@
   html{scroll-behavior:auto}
   #screen.home-screen .castle-moment-card img{transition:none!important}
 }
+
+
+/* 2026-12-17 — fixed responsive roster on the home screen. No horizontal carousel. */
+#screen.home-screen .castle-stars-rail,
+.castle-stars .castle-stars-rail {
+  display:grid !important;
+  grid-template-columns:repeat(4,minmax(0,1fr)) !important;
+  gap:16px !important;
+  overflow:visible !important;
+  scroll-snap-type:none !important;
+  padding:4px 2px 8px !important;
+  cursor:default !important;
+  user-select:auto !important;
+  scrollbar-width:none !important;
+}
+#screen.home-screen .castle-stars-rail::-webkit-scrollbar{display:none}
+#screen.home-screen .castle-star-card,
+.castle-stars .castle-star-card{
+  width:100% !important;
+  min-width:0 !important;
+  max-width:none !important;
+  flex:none !important;
+  scroll-snap-align:none !important;
+  cursor:pointer;
+}
+#screen.home-screen .castle-stars-arrows{display:none !important}
+#screen.home-screen .castle-stars-hint{margin-top:12px}
+@media(max-width:1120px){
+  #screen.home-screen .castle-stars-rail,
+  .castle-stars .castle-stars-rail{grid-template-columns:repeat(3,minmax(0,1fr)) !important;gap:13px !important}
+}
+@media(max-width:760px){
+  #screen.home-screen .castle-stars-rail,
+  .castle-stars .castle-stars-rail{grid-template-columns:repeat(2,minmax(0,1fr)) !important;gap:10px !important}
+  #screen.home-screen .castle-star-card,
+  .castle-stars .castle-star-card{border-radius:15px}
+  #screen.home-screen .castle-star-photo,
+  .castle-stars .castle-star-photo{height:clamp(125px,35vw,169px)}
+}
+@media(max-width:370px){
+  #screen.home-screen .castle-stars-rail,
+  .castle-stars .castle-stars-rail{gap:7px !important}
+  #screen.home-screen .castle-star-info{padding:8px 7px 9px}
+  #screen.home-screen .castle-star-name{font-size:12px}
+  #screen.home-screen .castle-star-bottom{flex-wrap:wrap}
+}
